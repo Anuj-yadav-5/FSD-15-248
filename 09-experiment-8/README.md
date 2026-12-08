@@ -35,7 +35,7 @@ Five existing student records were verified successfully.
 
 **Screenshot:**
 
-![Five Student Records](screenshots/01-five-students.png)
+![Five Student Records](Screenshots/01-five-students.png)
 
 ## Step 2: READ Operation – Find Students Older Than 20
 
@@ -59,7 +59,7 @@ Three matching students were found:
 
 **Screenshot:**
 
-![Find Students](screenshots/02-find.png)
+![Find Students](Screenshots/02-find.png)
 
 ## Step 3: UPDATE Operation – Update Student Age
 
@@ -88,7 +88,7 @@ db.students.find({ name: "Anuj" }).pretty()
 
 **Screenshot:**
 
-![Update Student](screenshots/05-update.png)
+![Update Student](Screenshots/05-update.png)
 
 ## Step 4: DELETE Operation – Delete a Student
 
@@ -121,7 +121,7 @@ Four student records remained after deletion:
 
 **Screenshot:**
 
-![Delete Student](screenshots/06-delete.png)
+![Delete Student](Screenshots/06-delete.png)
 
 ## Result
 
