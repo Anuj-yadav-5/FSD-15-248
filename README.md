@@ -1,827 +1,401 @@
-# Node.js Course
+# FSD Workshop-I | Node.js
 
-This repository contains my practical coursework, experiments, exercises, and learning activities for the Node.js course.
+This repository contains my practical work, experiments, and learning notes for **FSD Workshop-I** at ABES Engineering College.
 
-The course follows a step-by-step approach, starting from Node.js fundamentals and gradually moving toward backend development, APIs, databases, and deployment.
+The course focuses on Node.js, backend development, server-side programming, APIs, and database integration.
 
----
-
-# 📚 Course Learning Flow
+## 📚 Course Learning Flow
 
 ```text
 Node.js Fundamentals
-        ↓
-Node.js Modules
-        ↓
-Core Modules
-        ↓
-File System
-        ↓
-Synchronous & Asynchronous Programming
-        ↓
-Callbacks
-        ↓
-EventEmitter & Event-Driven Programming
-        ↓
-Promises & Async/Await
-        ↓
-Event Loop
-        ↓
-HTTP & Servers
-        ↓
-Routing
-        ↓
-GraphQL
-        ↓
-Express.js
-        ↓
-MongoDB
-        ↓
-REST APIs
-        ↓
-Postman
-        ↓
-Git & GitHub
-        ↓
-Docker
-        ↓
+       ↓
+Modules & Core Modules
+       ↓
+File System Operations
+       ↓
+Asynchronous Programming
+       ↓
+Events & Event Loop
+       ↓
+HTTP Server & Routing
+       ↓
+GraphQL & Express.js
+       ↓
+HTTP Methods & CRUD
+       ↓
+MongoDB & REST APIs
+       ↓
+GitHub & Docker
+       ↓
 Student Management System
 ```
 
 ---
 
-# 1. Node.js Fundamentals
+## 1. Node.js Fundamentals
 
-## What is Node.js?
+**Node.js** is a JavaScript runtime environment that allows JavaScript to execute outside the browser.
 
-Node.js is a JavaScript runtime environment that allows JavaScript to run outside the browser.
+**Uses:**
 
-It is commonly used for:
+- Backend development
+- Web servers and APIs
+- Real-time applications
+- Command-line tools
 
-* Backend development
-* Web servers
-* APIs
-* Real-time applications
-* Command-line applications
+It uses Google's V8 JavaScript engine to execute code.
 
-### How it works
+## 2. Modules and CommonJS
 
-Node.js uses the V8 JavaScript engine to execute JavaScript code.
+A **module** is a reusable block of code that helps organize an application into smaller parts.
 
-Instead of running JavaScript only inside a browser, Node.js allows JavaScript to interact with the operating system, files, network, and other backend resources.
+CommonJS is a module system used in Node.js.
 
-### Example
+| Syntax | Purpose |
+|---|---|
+| `require()` | Import a module |
+| `module.exports` | Export a module |
 
-A JavaScript file can be executed directly from the terminal using Node.js.
+Examples of built-in modules: `fs`, `path`, `http`, and `events`.
 
-### Key Point
+## 3. Node.js Core Modules
 
-**Node.js = JavaScript outside the browser**
+Node.js provides built-in modules without requiring external installation.
 
----
+| Module | Purpose |
+|---|---|
+| `fs` | File and directory operations |
+| `path` | Handle file and directory paths |
+| `http` | Create HTTP servers |
+| `events` | Handle and trigger events |
 
-# 2. Node.js Modules
+### Path Module
 
-## What is a Module?
+Used to work with file and directory paths.
 
-A module is a reusable part of a program that provides specific functionality.
+Important methods:
 
-Modules help divide a large application into smaller and manageable parts.
+- `basename()` – Get file name
+- `dirname()` – Get directory path
+- `extname()` – Get file extension
+- `join()` – Combine path segments
 
-### Why modules are used
+### File System Module (`fs`)
 
-* Code organization
-* Code reuse
-* Better maintainability
-* Separation of functionality
+Used to create, read, update, and delete files.
 
-### Examples
+| Method | Purpose |
+|---|---|
+| `writeFile()` | Create or overwrite a file |
+| `readFile()` | Read file contents |
+| `appendFile()` | Add content to a file |
+| `unlink()` | Delete a file |
 
-* `fs` → File System operations
-* `path` → File and directory paths
-* `http` → HTTP servers
-* `events` → Event handling
+The module provides both synchronous and asynchronous methods.
 
-### Key Point
+## 4. File System Operations and CRUD
 
-**Modules provide reusable functionality.**
+CRUD represents four basic data operations:
 
----
+| Operation | Meaning |
+|---|---|
+| Create | Add new data |
+| Read | Retrieve data |
+| Update | Modify existing data |
+| Delete | Remove data |
 
-# 3. CommonJS
+These operations can be performed on files using the `fs` module.
 
-## What is CommonJS?
+## 5. Synchronous and Asynchronous Programming
 
-CommonJS is a module system commonly used in Node.js.
+**Synchronous:** Operations execute one after another. The program waits for the current operation to finish.
 
-### How it works
+**Asynchronous:** Operations can continue in the background while other code executes.
 
-CommonJS allows a program to import and use modules when required.
+| Synchronous | Asynchronous |
+|---|---|
+| Blocking | Usually non-blocking |
+| Waits for completion | Allows other work to continue |
+| Example: `readFileSync()` | Example: `readFile()` with callback |
 
-The `require()` mechanism is commonly used to load modules.
+### Blocking vs Non-Blocking
 
-### Example
+- **Blocking:** Prevents further execution until the operation completes.
+- **Non-Blocking:** Allows execution to continue while an operation is being processed.
 
-A Node.js program can load the File System module when it needs to work with files.
+### Callback
 
-### Key Point
+A callback is a function passed to another function and executed later, commonly after an asynchronous operation completes.
 
-**CommonJS is one of the module systems used by Node.js.**
+### Promise
 
----
+A Promise represents the eventual success or failure of an asynchronous operation.
 
-# 4. Node.js Core Modules
+**Promise states:** Pending, Fulfilled, Rejected.
 
-Node.js provides several built-in modules that can be used without installing external packages.
+### Async/Await
 
-Important core modules learned in this course include:
+Provides a cleaner way to work with Promises using `async` and `await`.
 
-* Path
-* File System
-* Events
-* HTTP
+## 6. Events and Event Loop
 
-These modules provide basic functionality required for Node.js applications.
+### EventEmitter
 
----
+The `events` module provides the `EventEmitter` class for creating and handling custom events.
 
-# 5. Path Module
+Important methods:
 
-## Definition
+- `on()` – Register an event listener
+- `emit()` – Trigger an event
+- `once()` – Execute a listener only once
+- `removeListener()` – Remove an event listener
 
-The `path` module provides utilities for working with file and directory paths.
+### Event-Driven Programming
 
-### How it works
+A programming approach where actions are performed in response to events.
 
-It helps a program work with paths in a platform-independent way.
-
-It can be used to find:
-
-* File name
-* Directory name
-* File extension
-* Complete paths
-
-### Important Methods
-
-* `basename()` → Gets the file name
-* `dirname()` → Gets the directory path
-* `extname()` → Gets the file extension
-* `join()` → Combines path sections
-
-### Example
-
-If a program has the path of a JavaScript file, the Path module can be used to find its file name, directory, or extension.
-
----
-
-# 6. File System Module
-
-## Definition
-
-The `fs` module is a built-in Node.js module used to work with files and directories.
-
-### Why it is used
-
-The File System module allows applications to store, read, modify, and remove data from files.
-
-### Main File Operations
-
-* Create
-* Read
-* Update
-* Delete
-
-### Example
-
-A student management application can use the File System module to store student information in a file and later read or update that information.
-
-### Key Point
-
-**`fs` = File System operations**
-
----
-
-# 7. File Creation and Writing
-
-## Definition
-
-File writing is the process of creating a file or replacing its existing content with new data.
-
-### How it works
-
-Node.js receives the file name and data and writes that data into the file.
-
-If the file does not exist, it can be created.
-
-### Example
-
-A program can create a `student.txt` file and store student information in it.
-
----
-
-# 8. File Reading
-
-## Definition
-
-File reading is the process of retrieving the contents of a file.
-
-### How it works
-
-Node.js accesses the specified file and returns its stored content.
-
-### Example
-
-A program can read a student file and display the student's stored information.
-
----
-
-# 9. File Updating and Appending
-
-## Definition
-
-Updating means modifying existing file data.
-
-Appending means adding new data to the existing content without removing the previous content.
-
-### How it works
-
-New information can be added to the end of an existing file.
-
-### Example
-
-A student file may initially contain the student's name. Course information can later be added to the same file.
-
----
-
-# 10. File Deletion
-
-## Definition
-
-File deletion means permanently removing a file from the file system.
-
-### How it works
-
-Node.js identifies the required file and removes it from the system.
-
-### Example
-
-After completing an experiment, a temporary student data file can be deleted.
-
----
-
-# 11. CRUD Operations
-
-CRUD represents the four basic operations performed on data.
-
-| Operation | Meaning                |
-| --------- | ---------------------- |
-| Create    | Add new data           |
-| Read      | Retrieve existing data |
-| Update    | Modify existing data   |
-| Delete    | Remove data            |
-
-### File System Example
-
-A student file can be:
-
-**Create** → Create the student file
-**Read** → Read student information
-**Update** → Add or modify course information
-**Delete** → Remove the student file
-
-### Key Point
-
-**CRUD = Create + Read + Update + Delete**
-
----
-
-# 12. Synchronous Programming
-
-## Definition
-
-Synchronous execution means the program waits for the current operation to finish before moving to the next operation.
-
-### Flow
+**Basic flow:**
 
 ```text
-Operation 1
-    ↓
-Wait
-    ↓
-Operation 2
-    ↓
-Operation 3
+Event → Listener → Action
 ```
 
-### Example
+### DOM-like Events in Node.js
 
-When a file is read synchronously, Node.js waits until the file-reading operation finishes before continuing.
+Browser-style event behavior can be simulated in Node.js using `EventEmitter`, such as a simulated button click.
 
-### Key Point
+### Event Loop
 
-**Synchronous = Wait and then continue**
+The Event Loop helps Node.js handle asynchronous operations without blocking the main JavaScript execution.
 
----
+Important scheduling mechanisms:
 
-# 13. Asynchronous Programming
+| Method | Purpose |
+|---|---|
+| `process.nextTick()` | Schedules a callback after the current operation |
+| `setTimeout()` | Schedules a callback after a minimum delay |
+| `setImmediate()` | Schedules a callback in the check phase |
 
-## Definition
+The execution order of timers and immediates can depend on the execution context.
 
-Asynchronous execution allows the program to continue working while another operation is being processed.
+## 7. HTTP Module and Server
 
-### Flow
+The built-in `http` module allows Node.js to create web servers and handle client requests.
 
-```text
-Start Operation
-      ↓
-Continue Other Work
-      ↓
-Operation Completes
-```
+### HTTP Server
 
-### Example
+An HTTP server receives requests from clients and sends responses.
 
-While Node.js is reading a file asynchronously, other parts of the program can continue executing.
+Important methods:
 
-### Key Point
+- `http.createServer()` – Create an HTTP server
+- `listen()` – Start listening on a port
 
-**Asynchronous = Start and continue**
+### Request and Response
 
----
+- **Request:** Information sent from the client to the server.
+- **Response:** Information returned from the server to the client.
 
-# 14. Blocking
+### HTTP Status Codes
 
-## Definition
+| Code | Meaning |
+|---|---|
+| 200 | OK |
+| 201 | Created |
+| 400 | Bad Request |
+| 404 | Not Found |
+| 500 | Internal Server Error |
 
-A blocking operation prevents further execution until the current operation is completed.
+### Routing
 
-### How it works
+Routing determines how a server responds to different URLs.
 
-The program waits for the current task before continuing with the next task.
-
-### Example
-
-Synchronous file reading can block execution until the file is completely read.
-
-### Key Point
-
-**Blocking = Execution has to wait**
-
----
-
-# 15. Non-Blocking
-
-## Definition
-
-A non-blocking operation allows other code to continue while the current operation is being processed.
-
-### How it works
-
-The operation is started, but Node.js does not need to stop the entire program while waiting for it to finish.
-
-### Example
-
-Asynchronous file reading allows other code to execute while the file is being read.
-
-### Key Point
-
-**Non-blocking = Execution can continue**
-
----
-
-# 16. Callback
-
-## Definition
-
-A callback is a function passed to another function and executed later.
-
-### How it works
-
-A callback is commonly used to perform an action after an operation finishes.
-
-### Flow
+Example:
 
 ```text
-Function Starts
-      ↓
-Operation Happens
-      ↓
-Operation Completes
-      ↓
-Callback Executes
-```
-
-### Example
-
-After an asynchronous file operation finishes, a callback can process the result.
-
-### Key Point
-
-Callbacks are commonly used with asynchronous operations.
-
----
-
-# 17. EventEmitter
-
-## Definition
-
-`EventEmitter` is a Node.js mechanism used to create, listen for, and trigger events.
-
-### How it works
-
-An event listener waits for a particular event. When the event is triggered, the listener executes.
-
-### Flow
-
-```text
-Event Created
-     ↓
-Listener Waits
-     ↓
-Event Triggered
-     ↓
-Listener Executes
-```
-
-### Important Methods
-
-* `on()` → Listen for an event
-* `emit()` → Trigger an event
-* `once()` → Listen for an event only once
-* `removeListener()` → Remove an event listener
-
-### Example
-
-A `studentRegistered` event can be triggered when a new student registers, and a listener can respond to that event.
-
----
-
-# 18. Event-Driven Programming
-
-## Definition
-
-Event-driven programming is a programming approach where program execution is controlled by events.
-
-### How it works
-
-The application waits for events such as:
-
-* User actions
-* HTTP requests
-* File operations completing
-* Database operations
-* Custom application events
-
-When an event occurs, the corresponding listener performs an action.
-
-### Basic Flow
-
-**Event → Listener → Action**
-
-### Example
-
-When a student registers, a `studentRegistered` event can trigger another operation.
-
----
-
-# 19. DOM-like Events in Node.js
-
-## Definition
-
-DOM-like event handling means simulating browser-style events in Node.js using `EventEmitter`.
-
-### How it works
-
-Node.js does not provide the browser DOM, but `EventEmitter` can be used to create similar event behavior.
-
-### Example
-
-A button click can be simulated using an event such as `click`.
-
-### Comparison
-
-```text
-Browser:
-Click → Event Listener → Action
-
-Node.js:
-Event Trigger → Event Listener → Action
-```
-
-### Key Point
-
-**EventEmitter can be used to simulate event-based behavior in Node.js.**
-
----
-
-# 20. Promise
-
-## Definition
-
-A Promise represents the eventual result of an asynchronous operation.
-
-It can represent either successful completion or failure.
-
-### Promise States
-
-```text
-Pending
-   ↓
- ┌───────┐
- ↓       ↓
-Success  Failure
-```
-
-### Example
-
-A database request can be represented using a Promise that eventually returns data or an error.
-
-### Key Point
-
-**Promise = Future result of an asynchronous operation**
-
----
-
-# 21. Async/Await
-
-## Definition
-
-`async/await` provides a cleaner way to work with Promises.
-
-### How it works
-
-`await` allows an asynchronous operation to be handled in a sequential-looking way inside an asynchronous function.
-
-The surrounding Node.js system can continue handling other work.
-
-### Example
-
-An application can wait for database data using `await` instead of using multiple Promise chains.
-
-### Key Point
-
-**Async/Await = Cleaner Promise-based asynchronous programming**
-
----
-
-# 22. Event Loop
-
-## Definition
-
-The Event Loop is a mechanism in Node.js that helps handle asynchronous operations without blocking JavaScript execution.
-
-### Basic Flow
-
-```text
-Synchronous Code
-       ↓
-Asynchronous Operation
-       ↓
-Event Loop
-       ↓
-Callback Executes
-```
-
-### How it works
-
-Node.js first executes synchronous code.
-
-Asynchronous operations are handled through Node.js's asynchronous system. When their callbacks become eligible to run, the Event Loop helps schedule their execution.
-
-### Example
-
-If a timer is scheduled, Node.js can continue executing synchronous code first. The timer callback runs later when it becomes eligible.
-
-### Key Point
-
-**The Event Loop is a major part of Node.js's asynchronous architecture.**
-
----
-
-# 23. process.nextTick()
-
-## Definition
-
-`process.nextTick()` schedules a callback to run after the current synchronous operation finishes.
-
-### How it works
-
-The current synchronous code completes first. The `nextTick` callback is then processed before Node.js continues through later Event Loop phases.
-
-### Example
-
-If synchronous statements and `process.nextTick()` are present, the synchronous statements execute first, followed by the `nextTick` callback.
-
-### Key Point
-
-**`process.nextTick()` has very high priority in Node.js scheduling behavior.**
-
----
-
-# 24. setTimeout()
-
-## Definition
-
-`setTimeout()` schedules a callback to run after a specified minimum delay.
-
-### How it works
-
-The callback does not necessarily execute exactly when the delay ends. It becomes eligible to execute after the specified delay.
-
-### Example
-
-A callback can be scheduled to run after approximately one second.
-
-### Key Point
-
-**The specified time is a minimum delay, not an exact execution time.**
-
----
-
-# 25. setImmediate()
-
-## Definition
-
-`setImmediate()` schedules a callback to run during the Event Loop's check phase.
-
-### How it works
-
-The callback is scheduled for a later stage of the Event Loop.
-
-### Example
-
-A callback can be scheduled to execute during a later iteration of the Event Loop.
-
-### Key Point
-
-The relative order of `setTimeout(..., 0)` and `setImmediate()` can vary depending on where they are scheduled.
-
----
-
-# 26. HTTP Module
-
-## Definition
-
-The `http` module is a built-in Node.js module used to create HTTP servers.
-
-### How it works
-
-A client sends an HTTP request to the server. The server processes the request and sends an HTTP response back.
-
-### Flow
-
-```text
-Client
-  ↓
-HTTP Request
-  ↓
-Node.js Server
-  ↓
-HTTP Response
-  ↓
-Client
-```
-
-### Example
-
-A browser can request a page from a Node.js server, and the server can return text or other data.
-
----
-
-# 27. HTTP Server
-
-## Definition
-
-An HTTP server receives requests from clients and sends responses back.
-
-### How it works
-
-The server listens on a specific port and waits for client requests.
-
-When a request arrives, the server determines how to respond.
-
-### Example
-
-A Node.js server can run on port `8000`. Opening the corresponding localhost address in a browser sends a request to that server.
-
----
-
-# 28. Request and Response
-
-## Request
-
-A request contains information sent from the client to the server.
-
-It can include:
-
-* URL
-* HTTP method
-* Headers
-* Other request data
-
-### Response
-
-A response is sent from the server back to the client.
-
-It can include:
-
-* Status code
-* Headers
-* Response data
-
-### Key Point
-
-**Request = Client → Server**
-
-**Response = Server → Client**
-
----
-
-# 29. HTTP Status Codes
-
-## Definition
-
-HTTP status codes indicate the result of an HTTP request.
-
-| Code | Meaning               |
-| ---- | --------------------- |
-| 200  | OK                    |
-| 201  | Created               |
-| 400  | Bad Request           |
-| 401  | Unauthorized          |
-| 403  | Forbidden             |
-| 404  | Not Found             |
-| 500  | Internal Server Error |
-
-### Example
-
-If a requested page exists, the server can return **200 OK**.
-
-If the requested page does not exist, the server can return **404 Not Found**.
-
----
-
-# 30. HTTP Routing
-
-## Definition
-
-Routing means deciding how a server responds to different URLs or HTTP requests.
-
-### How it works
-
-```text
-Request
-   ↓
-Check URL
-   ↓
-Match Route
-   ↓
-Send Response
-```
-
-### Example
-
-```text
-/        → Home page
-/about   → About page
-/users   → Users page
+/        → Home
+/about   → About
+/contact → Contact
 /other   → 404 Not Found
 ```
 
-### Key Point
+## 8. GraphQL
 
-Routing allows one server to handle multiple URLs.
+**GraphQL** is a query language for APIs that allows clients to request exactly the data they need.
+
+### Important Concepts
+
+- **Schema:** Defines the structure of available data.
+- **Query:** Used to retrieve data.
+- **Mutation:** Used to create, update, or delete data.
+- **Resolver:** Function that handles a query or mutation and returns data.
+
+GraphQL helps clients fetch specific fields instead of receiving unnecessary data.
+
+## 9. Express.js
+
+**Express.js** is a lightweight web framework for Node.js that simplifies server creation, routing, and request handling.
+
+### Creating an Express Server
+
+Express provides methods to create a server and define routes.
+
+Important methods:
+
+| Method | Purpose |
+|---|---|
+| `express()` | Create an Express application |
+| `app.listen()` | Start the server |
+| `app.get()` | Handle GET requests |
+| `app.post()` | Handle POST requests |
+| `app.use()` | Register middleware |
+
+### Middleware
+
+Middleware functions execute during the request-response cycle.
+
+They can be used for:
+
+- Processing requests
+- Logging
+- Parsing request bodies
+- Authentication
+- Error handling
+
+### Serving HTML Pages
+
+Express can serve different HTML files using routes and the Node.js `fs` module.
+
+Example:
+
+```text
+/        → index.html
+/about   → about.html
+/contact → contact.html
+```
+
+## 10. HTTP Methods
+
+HTTP methods define the action to be performed on a resource.
+
+| Method | Purpose |
+|---|---|
+| GET | Retrieve data |
+| POST | Create new data |
+| PUT | Update existing data |
+| DELETE | Remove data |
+
+These methods are commonly used to implement CRUD operations in backend applications.
+
+## 11. MongoDB
+
+**MongoDB** is a NoSQL database that stores data in flexible, JSON-like documents called BSON documents.
+
+### Important Concepts
+
+| Term | Meaning |
+|---|---|
+| Database | Stores collections |
+| Collection | Stores documents |
+| Document | Stores individual records |
+| `_id` | Unique identifier for a document |
+
+### MongoDB Atlas
+
+MongoDB Atlas is a cloud-based database service that allows users to create and manage MongoDB databases online.
+
+Basic structure:
+
+```text
+MongoDB Atlas
+      ↓
+Database
+      ↓
+Collection
+      ↓
+Documents
+```
+
+## 12. MongoDB CRUD Operations
+
+MongoDB supports CRUD operations to manage documents inside collections.
+
+| Operation | Method | Purpose |
+|---|---|---|
+| Create | `insertOne()` | Insert one document |
+| Read | `find()` | Retrieve documents |
+| Update | `updateOne()` | Update a document |
+| Delete | `deleteOne()` | Delete a document |
+
+### Useful MongoDB Operators
+
+- `$gt` – Greater than
+- `$lt` – Less than
+- `$set` – Update specific fields
+- `$in` – Match values in an array
+
+### MongoDB Shell
+
+MongoDB Shell (`mongosh`) is a command-line interface used to interact with MongoDB databases.
+
+Example:
+
+```javascript
+use studentDB
+
+db.students.find()
+
+db.students.updateOne(
+  { name: "Anuj" },
+  { $set: { age: 19 } }
+)
+
+db.students.deleteOne({ name: "Riya" })
+```
+
+## 13. REST API
+
+**REST (Representational State Transfer)** is an architectural style used to design web APIs.
+
+REST APIs allow clients and servers to communicate using HTTP.
+
+### REST Principles
+
+- Client-Server Architecture
+- Stateless Communication
+- Resource-Based URLs
+- Standard HTTP Methods
+- JSON Data Exchange
+
+### Example REST Endpoints
+
+```text
+GET     /students       → Get all students
+GET     /students/:id   → Get a student
+POST    /students       → Add a student
+PUT     /students/:id   → Update a student
+DELETE  /students/:id   → Delete a student
+```
+
+REST APIs are commonly developed using Express.js and databases such as MongoDB.
 
 ---
 
 # 🧪 Practical Lab Experiments
 
-The concepts learned above are applied through practical experiments.
+The following experiments demonstrate the practical application of the concepts learned in the course.
 
----
+## Experiment 1 – Events and Event Loop
 
-# Experiment 1 — Events and Event Loop
+**Topics Covered:**
 
-## Topics Covered
+- Custom EventEmitter
+- `greet` and `exit` events
+- DOM-like event simulation
+- `process.nextTick()`
+- `setTimeout()` and `setImmediate()`
 
-* Custom EventEmitter
-* Creating custom events
-* `greet` event
-* `exit` event
-* Event listeners
-* Event triggering
-* DOM-like event handling
-* `process.nextTick()`
-* `setTimeout()`
-* `setImmediate()`
-* Event Loop behavior
-
-## Practical Work
-
-This experiment demonstrates how Node.js handles custom events and how different asynchronous scheduling mechanisms work.
-
-## Folder
+**Files:**
 
 ```text
 02-experiment-1/
@@ -830,62 +404,145 @@ This experiment demonstrates how Node.js handles custom events and how different
 └── part3-event-loop.js
 ```
 
----
+## Experiment 2 – File CRUD Operations
 
-# Experiment 2 — File CRUD
+**Topics Covered:**
 
-## Topics Covered
+- File creation and writing
+- Reading file contents
+- Updating and appending data
+- File deletion using `fs`
 
-* File System module
-* File creation
-* File writing
-* File reading
-* File updating
-* File appending
-* File deletion
-* CRUD operations
-
-## Practical Work
-
-A student file is created, its contents are read, additional information is added, and the file is finally deleted.
-
-## Folder
+**File:**
 
 ```text
 03-experiment-2/
 └── file-crud.js
 ```
 
----
+## Experiment 3 – Basic HTTP Server
 
-# Experiment 3 — Basic HTTP Server
+**Topics Covered:**
 
-## Topics Covered
+- `http.createServer()`
+- Client-server communication
+- Request and response
+- Status codes
+- Basic routing and 404 handling
 
-* HTTP module
-* HTTP server
-* Client and server communication
-* Request
-* Response
-* Status codes
-* Basic routing
-* 404 handling
-* Localhost
-* Port
-
-## Practical Work
-
-A basic Node.js server is created that responds to the home route and returns a 404 response for an unknown route.
-
-## Folder
+**File:**
 
 ```text
 04-experiment-3/
 └── server.js
 ```
 
+## Experiment 4 – GraphQL
+
+**Topics Covered:**
+
+- Introduction to GraphQL
+- GraphQL schema
+- Queries and mutations
+- Basic GraphQL API implementation
+
+**Implementation:** GraphQL API using Node.js.
+
+## Experiment 5 – HTTP Methods and CRUD Operations
+
+**Topics Covered:**
+
+- Creating HTTP routes
+- GET requests to retrieve students
+- POST requests to add students
+- PUT requests to update students
+- DELETE requests to remove students
+- Testing API endpoints using Thunder Client
+
+**Files:**
+
+```text
+05-experiment-5/
+├── server.js
+├── get.js
+├── post.js
+├── put.js
+└── delete.js
+```
+
+## Experiment 6 – Express.js Server
+
+**Topics Covered:**
+
+- Creating an Express.js server
+- Serving HTML files using the `fs` module
+- Creating routes for different pages
+- Handling Home, About, and Contact pages
+
+**Project Structure:**
+
+```text
+server.js
+pages/
+├── index.html
+├── about.html
+└── contact.html
+```
+
+## Experiment 7 – MongoDB Atlas Database Setup
+
+**Topics Covered:**
+
+- Creating a MongoDB Atlas account and cluster
+- Creating the `studentDB` database
+- Creating the `students` collection
+- Adding student documents
+- Viewing database records using Atlas
+
+**Database Structure:**
+
+```text
+studentDB
+└── students
+    ├── Aarav
+    ├── Riya
+    ├── Sneha
+    ├── Dev
+    └── Anuj
+```
+
+## Experiment 8 – MongoDB CRUD Operations
+
+**Topics Covered:**
+
+- Connecting MongoDB Shell (`mongosh`) with Atlas
+- Selecting the `studentDB` database
+- Reading student records using `find()`
+- Filtering records using `$gt`
+- Updating records using `updateOne()` and `$set`
+- Deleting records using `deleteOne()`
+- Verifying changes in the collection
+
+**Project Structure:**
+
+```text
+08-experiment-8/
+├── README.md
+└── Screenshots/
+    ├── 01-five-students.png
+    ├── 02-find.png
+    ├── 03-update.png
+    └── 04-delete.png
+```
+
 ---
 
+# 📁 Repository Structure
+
+```text
+# 📁 Repository Structure
+
+```text
 # 📁 Repository Structure
 
 ```text
@@ -895,146 +552,87 @@ FSD-15-248/
 ├── .gitignore
 │
 ├── 01-node-basics/
-│   ├── hello-node.js
-│   ├── modules.js
-│   ├── fs-basics.js
-│   ├── callbacks.js
-│   ├── blocking.js
-│   ├── non-blocking.js
-│   ├── event-emitter.js
-│   └── event-loop.js
 │
 ├── 02-experiment-1/
-│   ├── part1-events.js
+│   ├── part1-custom-events.js
 │   ├── part2-dom-events.js
 │   └── part3-event-loop.js
 │
 ├── 03-experiment-2/
 │   └── file-crud.js
 │
-└── 04-experiment-3/
-    └── server.js
+├── 04-experiment-3/
+│   └── server.js
+│
+├── 05-experiment-4/
+│   ├── exp-4.js
+│   ├── express.js
+│   └── page.js
+│
+├── 06-experiment-5/
+│   ├── delete.js
+│   ├── exp5.js
+│   ├── get-method.js
+│   ├── get-post-method.js
+│   ├── get.js
+│   ├── post.js
+│   ├── put.js
+│   └── server.js
+│
+├── 07-experiment-6/
+│   ├── pages/
+│   ├── package-lock.json
+│   ├── package.json
+│   └── server.js
+│
+├── 08-experiment-7/
+│   ├── Screenshots/
+│   │   └── 01-database-collection.png
+│   └── README.md
+│
+└── 09-experiment-8/
+    ├── README.md
+    └── Screenshots/
+        ├── 01-five-students.png
+        ├── 02-find.png
+        ├── 03-update.png
+        └── 04-delete.png
 ```
 
 ---
 
-# 🚀 Upcoming Experiments
+# 🚀 Upcoming Course Topics
 
-The course will continue from basic Node.js concepts toward complete backend applications.
-
-## GraphQL
-
-* GraphQL fundamentals
-* GraphQL schema
-* Queries
-* Resolvers
-* GraphQL API
-
-## Express.js
-
-* Express server
-* Middleware
-* Routing
-* Serving HTML files
-
-## HTTP Methods
-
-* GET
-* POST
-* PUT
-* DELETE
-
-## MongoDB
-
-* MongoDB setup
-* Database
-* Collections
-* Documents
-* MongoDB CRUD operations
-
-## REST API
-
-* Express + MongoDB
-* REST API development
-* API routes
-* CRUD API operations
-
-## Postman
-
-* API testing
-* Sending requests
-* Testing responses
-* Testing different HTTP methods
-
-## Git and GitHub
-
-* Repository management
-* Version control
-* Commits
-* Branches
-* Push and pull
-* Project collaboration
-
-## Docker
-
-* Docker fundamentals
-* Dockerizing Node.js applications
-* MongoDB containers
-* Node.js + MongoDB application containerization
-
-## Final Project
-
-### Student Management System
-
-The course will eventually combine Node.js, Express.js, MongoDB, REST APIs, and other learned technologies into a complete Student Management System.
+- REST API Development using Express.js and MongoDB
+- Advanced API Development
+- API Testing using Postman
+- Git and GitHub
+- Docker and Containerization
+- Student Management System
 
 ---
 
-# 🎯 Learning Workflow
+## 🛠️ Technologies
+
+JavaScript · Node.js · Express.js · GraphQL · MongoDB · MongoDB Shell · Thunder Client · Git · GitHub · Docker
+
+## 🎯 Learning Workflow
 
 ```text
-Learn
-  ↓
-Understand
-  ↓
-Practice
-  ↓
-Experiment
-  ↓
-Test
-  ↓
-Document
-  ↓
-Commit
-  ↓
-Push to GitHub
+Learn → Understand → Practice
+       → Experiment → Test
+       → Document → Commit → Push
 ```
 
-Each experiment represents actual practical development work.
-
-The repository is maintained incrementally so that concepts, experiments, and projects can be reviewed through both the source files and this README.
+Each experiment is documented with its implementation, relevant explanations, and practical results.
 
 ---
 
-# 🛠️ Technologies
-
-* JavaScript
-* Node.js
-* Express.js
-* GraphQL
-* MongoDB
-* Postman
-* Git
-* GitHub
-* Docker
-
----
-
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Anuj Yadav**
 
-B.Tech CSE Student
+B.Tech – Computer Science & Engineering  
 ABES Engineering College
 
-GitHub: Anuj-yadav-5
+[GitHub](https://github.com/Anuj-yadav-5)
