@@ -24,4 +24,4 @@ MongoDB Atlas – Data Explorer
 
 ## Screenshot
 
-![MongoDB Database and Collection](screenshots/01-database-collection.png)
+![MongoDB Database and Collection](Screenshots/01-database-collection.png)
