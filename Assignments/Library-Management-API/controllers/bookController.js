@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 const Book = require("../models/Book");
 
@@ -8,22 +9,35 @@ const createBook = async (req, res) => {
     try {
         const { title, author, copies } = req.body;
 
-        if (!title || !String(title).trim() || !author || !String(author).trim() ||
-            copies === undefined || copies === null) {
+        // Validate title and author
+        if (
+            typeof title !== "string" ||
+            !title.trim() ||
+            title.trim().length > 100 ||
+            typeof author !== "string" ||
+            !author.trim() ||
+            author.trim().length > 100
+        ) {
             return res.status(400).json({
-                message: "title, author and copies are required"
+                message: "Title and author must be non-empty strings with a maximum length of 100 characters"
             });
         }
 
-        if (!Number.isInteger(copies) || copies < 0) {
+        // Validate copies
+        if (
+            copies === undefined ||
+            copies === null ||
+            !Number.isInteger(copies) ||
+            copies < 0
+        ) {
             return res.status(400).json({
-                message: "copies must be a non-negative integer"
+                message: "Copies must be a non-negative integer"
             });
         }
 
         const book = await Book.create({
-            title: String(title).trim(),
-            author: String(author).trim(),
+            title: title.trim(),
+            author: author.trim(),
             copies
         });
 
@@ -31,8 +45,17 @@ const createBook = async (req, res) => {
             message: "Book added successfully",
             book
         });
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        if (error.name === "ValidationError" || error.name === "CastError") {
+            return res.status(400).json({
+                message: error.message
+            });
+        }
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
 };
 
@@ -40,12 +63,16 @@ const createBook = async (req, res) => {
 const getAllBooks = async (req, res) => {
     try {
         const books = await Book.find().sort({ createdAt: -1 });
+
         return res.status(200).json({
             count: books.length,
             books
         });
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
 };
 
@@ -53,17 +80,25 @@ const getAllBooks = async (req, res) => {
 const getBookById = async (req, res) => {
     try {
         if (!isValidId(req.params.id)) {
-            return res.status(400).json({ message: "Invalid book ID" });
+            return res.status(400).json({
+                message: "Invalid book ID"
+            });
         }
 
         const book = await Book.findById(req.params.id);
+
         if (!book) {
-            return res.status(404).json({ message: "Book not found" });
+            return res.status(404).json({
+                message: "Book not found"
+            });
         }
 
         return res.status(200).json(book);
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
 };
 
@@ -71,7 +106,9 @@ const getBookById = async (req, res) => {
 const updateBook = async (req, res) => {
     try {
         if (!isValidId(req.params.id)) {
-            return res.status(400).json({ message: "Invalid book ID" });
+            return res.status(400).json({
+                message: "Invalid book ID"
+            });
         }
 
         const allowedFields = ["title", "author", "copies"];
@@ -89,42 +126,85 @@ const updateBook = async (req, res) => {
             });
         }
 
-        if (updates.title !== undefined &&
-            (typeof updates.title !== "string" || !updates.title.trim())) {
-            return res.status(400).json({ message: "title cannot be empty" });
-        }
-
-        if (updates.author !== undefined &&
-            (typeof updates.author !== "string" || !updates.author.trim())) {
-            return res.status(400).json({ message: "author cannot be empty" });
-        }
-
-        if (updates.copies !== undefined &&
-            (!Number.isInteger(updates.copies) || updates.copies < 0)) {
+        // Validate title
+        if (
+            updates.title !== undefined &&
+            (
+                typeof updates.title !== "string" ||
+                !updates.title.trim() ||
+                updates.title.trim().length > 100
+            )
+        ) {
             return res.status(400).json({
-                message: "copies must be a non-negative integer"
+                message: "Title must be a non-empty string with maximum 100 characters"
             });
         }
 
-        if (updates.title !== undefined) updates.title = updates.title.trim();
-        if (updates.author !== undefined) updates.author = updates.author.trim();
+        // Validate author
+        if (
+            updates.author !== undefined &&
+            (
+                typeof updates.author !== "string" ||
+                !updates.author.trim() ||
+                updates.author.trim().length > 100
+            )
+        ) {
+            return res.status(400).json({
+                message: "Author must be a non-empty string with maximum 100 characters"
+            });
+        }
+
+        // Validate copies
+        if (
+            updates.copies !== undefined &&
+            (
+                !Number.isInteger(updates.copies) ||
+                updates.copies < 0
+            )
+        ) {
+            return res.status(400).json({
+                message: "Copies must be a non-negative integer"
+            });
+        }
+
+        if (updates.title !== undefined) {
+            updates.title = updates.title.trim();
+        }
+
+        if (updates.author !== undefined) {
+            updates.author = updates.author.trim();
+        }
 
         const book = await Book.findByIdAndUpdate(
             req.params.id,
             updates,
-            { new: true, runValidators: true }
+            {
+                new: true,
+                runValidators: true
+            }
         );
 
         if (!book) {
-            return res.status(404).json({ message: "Book not found" });
+            return res.status(404).json({
+                message: "Book not found"
+            });
         }
 
         return res.status(200).json({
             message: "Book updated successfully",
             book
         });
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        if (error.name === "ValidationError" || error.name === "CastError") {
+            return res.status(400).json({
+                message: error.message
+            });
+        }
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
 };
 
@@ -132,20 +212,28 @@ const updateBook = async (req, res) => {
 const deleteBook = async (req, res) => {
     try {
         if (!isValidId(req.params.id)) {
-            return res.status(400).json({ message: "Invalid book ID" });
+            return res.status(400).json({
+                message: "Invalid book ID"
+            });
         }
 
         const book = await Book.findByIdAndDelete(req.params.id);
+
         if (!book) {
-            return res.status(404).json({ message: "Book not found" });
+            return res.status(404).json({
+                message: "Book not found"
+            });
         }
 
         return res.status(200).json({
             message: "Book deleted successfully",
             book
         });
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
 };
 
