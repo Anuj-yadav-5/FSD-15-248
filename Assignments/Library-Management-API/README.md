@@ -13,11 +13,13 @@ A REST API for a small library. It allows a librarian to manage books, issue boo
 ## Features
 
 ### Book Management
-- Add a book
+- Add a new book
 - View all books
 - View a book by ID
-- Update a book
+- Update book details
 - Delete a book
+- Validate book title and author
+- Prevent invalid or negative copy counts
 
 ### Issue and Return
 - Issue a book to a student
@@ -27,6 +29,15 @@ A REST API for a small library. It allows a librarian to manage books, issue boo
 - Automatically increase available copies on return
 - Prevent issuing when no copies are available
 - Prevent returning the same issue twice
+
+## Book Validation Rules
+
+- Book title is required and must be a string.
+- Author name is required and must be a string.
+- Title and author cannot be empty or contain only whitespace.
+- Maximum length of title and author is 100 characters.
+- Number of copies must be a non-negative integer.
+- Invalid input is rejected with a `400 Bad Request` response.
 
 ## Project Structure
 
@@ -85,7 +96,11 @@ Normal mode:
 npm start
 ```
 
-The API runs at `http://localhost:5000`.
+The API runs at:
+
+```text
+http://localhost:5000
+```
 
 ## API Endpoints
 
@@ -99,7 +114,7 @@ The API runs at `http://localhost:5000`.
 | PUT | `/api/books/:id` | Update a book |
 | DELETE | `/api/books/:id` | Delete a book |
 
-#### Add book request body
+#### Add Book Request Body
 
 ```json
 {
@@ -109,7 +124,7 @@ The API runs at `http://localhost:5000`.
 }
 ```
 
-#### Update book request body
+#### Update Book Request Body
 
 Send one or more fields:
 
@@ -127,7 +142,7 @@ Send one or more fields:
 | GET | `/api/issues` | Get all issue records with book details |
 | PUT | `/api/issues/:id/return` | Return a book |
 
-#### Issue book request body
+#### Issue Book Request Body
 
 ```json
 {
@@ -136,7 +151,7 @@ Send one or more fields:
 }
 ```
 
-The `status` is set to `Issued` and `issueDate` defaults to the current date.
+The status is set to `Issued`, and `issueDate` defaults to the current date.
 
 To return a book, send a `PUT` request to:
 
@@ -152,6 +167,9 @@ No request body is required.
 2. Issuing a book decreases its `copies` value by one.
 3. Returning a book increases its `copies` value by one and changes the issue status to `Returned`.
 4. An issue record that is already `Returned` cannot be returned again.
+5. Book title and author must be valid, non-empty strings.
+6. Book title and author cannot exceed 100 characters.
+7. Copies must be a non-negative integer.
 
 ## HTTP Status Codes
 
@@ -163,8 +181,24 @@ No request body is required.
 | 404 | Resource not found |
 | 500 | Internal server error |
 
+## API Testing
+
+The API can be tested using Thunder Client or Postman.
+
+Important test cases include:
+
+- Successfully adding a book
+- Rejecting an empty title
+- Rejecting a numeric title
+- Rejecting an empty or whitespace-only author
+- Rejecting title or author longer than 100 characters
+- Rejecting negative or decimal copy counts
+- Successfully updating book details
+- Successfully issuing and returning books
+
 ## Notes
 
 - `node_modules` is not included in the repository. Run `npm install` after cloning.
 - `.env` is excluded from Git. Create it locally using `.env.example` as a guide.
+- Never commit database credentials or other sensitive environment variables.
 - Test the endpoints using Thunder Client or Postman.
